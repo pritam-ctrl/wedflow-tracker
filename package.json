@@ -1,0 +1,12 @@
+{
+  "name": "wedflow-tracker",
+  "version": "1.0.0",
+  "description": "Standalone activity tracker dashboard for WedFlow CRM",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  }
+}
