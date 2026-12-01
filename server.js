@@ -48,7 +48,7 @@ const server = http.createServer(async (req, res) => {
   // Browser tracker snippet
   if (url.pathname === '/tracker.js') {
     res.writeHead(200, { 'Content-Type': 'application/javascript' });
-    return res.end(`(function(){var E='http://localhost:${PORT}/api/track';function s(e){try{navigator.sendBeacon?navigator.sendBeacon(E,JSON.stringify(e)):fetch(E,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)});}catch(_){}}s({type:'pageview',path:location.pathname+location.search,ts:Date.now()});document.addEventListener('click',function(ev){var t=ev.target;var el=t&&t.closest?t.closest('button,a,[role=button],input[type=submit]'):null;if(!el)return;var txt=(el.innerText||el.value||el.getAttribute('aria-label')||'').trim().slice(0,120);s({type:'click',path:location.pathname,element:el.tagName.toLowerCase(),text:txt,ts:Date.now()});},true);})();`);
+    return res.end(`(function(){var E=new URL((document.currentScript&&document.currentScript.src)||'https://wedflow-tracker.onrender.com/tracker.js').origin+'/api/track';function s(e){try{navigator.sendBeacon?navigator.sendBeacon(E,JSON.stringify(e)):fetch(E,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)});}catch(_){}}s({type:'pageview',path:location.pathname+location.search,ts:Date.now()});document.addEventListener('click',function(ev){var t=ev.target;var el=t&&t.closest?t.closest('button,a,[role=button],input[type=submit]'):null;if(!el)return;var txt=(el.innerText||el.value||el.getAttribute('aria-label')||'').trim().slice(0,120);s({type:'click',path:location.pathname,element:el.tagName.toLowerCase(),text:txt,ts:Date.now()});},true);})();`);
   }
 
   // Receive browser events
